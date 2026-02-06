@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InvestIQ | Deep Research Research Platform</title>
+  <meta name="description"
+    content="Advanced investment research platform using AI for deep earnings analysis and market insights.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="dark-theme">
+  <div id="auth-screen" class="auth-overlay">
+    <div class="auth-card glass">
+      <div class="auth-header">
+        <i data-lucide="trending-up" class="logo-icon"></i>
+        <h2>Welcome to <span class="highlight">InvestIQ</span></h2>
+        <p id="auth-subtitle">Analyze the markets with GPT-4 Intelligence</p>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form" class="auth-form">
+        <div class="input-group">
+          <label>Username</label>
+          <input type="text" id="login-username" placeholder="Enter username" required>
+        </div>
+        <div class="input-group">
+          <label>Password</label>
+          <div class="password-container">
+            <input type="password" id="login-password" placeholder="Enter password" required>
+          </div>
+          <a href="#" id="show-recovery" class="input-hint">Forgot username or password?</a>
+        </div>
+        <button type="submit" class="btn-primary full-width">Sign In</button>
+        <p class="auth-footer">Don't have an account? <a href="#" id="show-signup">Create one</a></p>
+      </form>
+
+      <!-- Recovery Form (New) -->
+      <form id="recovery-form" class="auth-form hide">
+        <div class="input-group">
+          <label>Registered Full Name</label>
+          <input type="text" id="recovery-fullname" placeholder="Felix Vance" required>
+        </div>
+        <div id="recovery-step-2" class="hide">
+          <div class="input-group">
+            <label>New Username</label>
+            <input type="text" id="recovery-new-user" placeholder="new_username">
+          </div>
+          <div class="input-group">
+            <label>New Password</label>
+            <input type="password" id="recovery-new-pass" placeholder="Enter password">
+          </div>
+        </div>
+        <button type="button" id="recovery-btn" class="btn-primary full-width">Find Account</button>
+        <p class="auth-footer"><a href="#" id="back-to-login">Back to Sign In</a></p>
+      </form>
+
+      <!-- Signup Form -->
+      <form id="signup-form" class="auth-form hide">
+        <div class="input-group">
+          <label>Full Name</label>
+          <input type="text" id="signup-name" placeholder="Felix Vance" required>
+        </div>
+        <div class="input-group">
+          <label>Username</label>
+          <input type="text" id="signup-username" placeholder="felix_v" required>
+        </div>
+        <div class="input-group">
+          <label>Password</label>
+          <input type="password" id="signup-password" placeholder="Enter password" required>
+        </div>
+        <button type="submit" class="btn-primary full-width">Sign Up</button>
+        <p class="auth-footer">Already have an account? <a href="#" id="show-login">Sign in</a></p>
+      </form>
+    </div>
+  </div>
+
+  <div class="app-container blur-content" id="main-app">
+    <!-- Background Orbs for Abstract UI -->
+    <div class="glass-background">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+      <div class="orb orb-4"></div>
+    </div>
+
+    <nav class="navbar glass">
+      <div class="logo">
+        <i data-lucide="trending-up" class="logo-icon"></i>
+        <span>Invest<span class="highlight">IQ</span></span>
+      </div>
+      <ul class="nav-links" id="nav-links">
+        <li class="active"><a href="#dashboard" data-section="dashboard">Dashboard</a></li>
+        <li><a href="#research" data-section="research">Research</a></li>
+        <li><a href="#market" data-section="market">Market</a></li>
+        <li><a href="#insights" data-section="insights">Insights</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="btn-icon" id="notifications-btn"><i data-lucide="bell"></i><span
+            class="notification-dot"></span></button>
+        <button class="btn-profile" id="profile-btn"><img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix"
+            alt="Profile"></button>
+      </div>
+    </nav>
+
+    <main class="dashboard">
+      <!-- (EXISTING Dashboard, Research, Market, Insights tabs remain unchanged) -->
+      <!-- Dashboard (Combined View) -->
+      <div id="dashboard-tab" class="tab-content active">
+        <header class="dashboard-header">
+          <div>
+            <h1>InvestIQ <span class="gradient-text">Personalized Dashboard</span></h1>
+            <p class="subtitle">Overview of your holdings and market momentum</p>
+          </div>
+        </header>
+
+        <div class="content-grid">
+          <section class="watchlist-section glass">
+            <div class="section-header">
+              <h2>Top Watchlist</h2>
+            </div>
+            <div class="watchlist-items" id="watchlist"></div>
+          </section>
+
+          <section class="market-chart-section glass">
+            <div class="section-header">
+              <div class="header-main">
+                <h2>Portfolio Performance</h2>
+                <div class="portfolio-value">
+                  <span class="value">$142,654.80</span>
+                  <span class="change text-green">+3.2% <i data-lucide="arrow-up-right"></i></span>
+                </div>
+              </div>
+              <div class="chart-controls">
+                <button class="chart-btn" data-range="1D">1D</button>
+                <button class="chart-btn active" data-range="1W">1W</button>
+                <button class="chart-btn" data-range="1M">1M</button>
+                <button class="chart-btn" data-range="1Y">1Y</button>
+              </div>
+            </div>
+            <div class="chart-container">
+              <canvas id="marketChart"></canvas>
+            </div>
+          </section>
+
+          <section class="research-section glass">
+            <div class="section-header">
+              <h2>Quick Analysis</h2>
+            </div>
+            <div class="research-terminal">
+              <div class="terminal-messages" id="quick-terminal-output">
+                <div class="message system-message">
+                  <i data-lucide="zap"></i>
+                  <p>Ready for lightning analysis. Ask about any ticker.</p>
+                </div>
+              </div>
+              <div class="terminal-input-container">
+                <input type="text" id="quick-terminal-input" placeholder="Analyze AAPL momentum...">
+                <button id="quick-terminal-btn" class="btn-primary"><i data-lucide="send"></i></button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- Research Tab -->
+      <div id="research-tab" class="tab-content">
+        <header class="dashboard-header">
+          <div>
+            <h1>Deep <span class="gradient-text">Research Intelligence</span></h1>
+            <p class="subtitle">Processing millions of datasets for singular insights</p>
+          </div>
+        </header>
+
+        <div class="research-layout">
+          <section class="research-section glass">
+            <div class="research-terminal full-height" id="research-terminal">
+              <div class="terminal-messages" id="terminal-output">
+                <div class="message system-message">
+                  <i data-lucide="info"></i>
+                  <p>Welcome to Deep Research. Use GPT-4 enabled insights below.</p>
+                </div>
+              </div>
+              <div class="terminal-input-container">
+                <input type="text" id="research-input"
+                  placeholder="Analyze MSFT's exposure to enterprise AI spending...">
+                <button id="send-btn" class="btn-primary"><i data-lucide="send"></i></button>
+              </div>
+            </div>
+          </section>
+
+          <div class="reports-section">
+            <h2>Recent Analyst Reports</h2>
+            <div class="reports-grid" id="reports-grid">
+              <!-- Dynamically loaded -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Market Tab -->
+      <div id="market-tab" class="tab-content">
+        <header class="dashboard-header">
+          <div>
+            <h1>Global <span class="gradient-text">Market Pulsar</span></h1>
+            <p class="subtitle">Real-time sector rotation and flow analysis</p>
+          </div>
+        </header>
+
+        <div class="market-grid">
+          <section class="glass">
+            <h2>Sector Performance</h2>
+            <div class="sector-grid" id="sector-grid">
+              <!-- Dynamically loaded -->
+            </div>
+          </section>
+
+          <section class="glass">
+            <h2>Live Flow Analysis</h2>
+            <div id="market-watchlist-complete" class="watchlist-items">
+              <!-- Extended list -->
+            </div>
+          </section>
+        </div>
+      </div>
+      <!-- Insights Tab -->
+      <div id="insights-tab" class="tab-content">
+        <header class="dashboard-header">
+          <div>
+            <h1>InvestIQ <span class="gradient-text">Master Insights</span></h1>
+            <p class="subtitle">Curated schemes and global market intelligence</p>
+          </div>
+        </header>
+
+        <div class="insights-grid">
+          <section class="schemes-section glass">
+            <h2>Recommended Investment Schemes</h2>
+            <div class="schemes-list" id="schemes-list">
+              <!-- Dynamically loaded -->
+            </div>
+          </section>
+
+          <section class="trends-section glass">
+            <h2>Market Trend Articles</h2>
+            <div class="articles-list" id="articles-list">
+              <!-- Dynamically loaded -->
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <!-- AI Chatbot Assistant -->
+    <div class="chatbot-floating-btn" id="chatbot-toggle">
+      <i data-lucide="message-square"></i>
+      <span class="ping"></span>
+    </div>
+
+    <div class="chatbot-panel glass hide" id="chatbot-panel">
+      <!-- (EXISTING Chatbot Panel Header, Messages, Streaming Status, Input) -->
+      <div class="chatbot-header">
+        <div class="bot-info">
+          <div class="bot-avatar">
+            <i data-lucide="bot"></i>
+          </div>
+          <div>
+            <h3>AI Assistant</h3>
+            <span class="status">Online</span>
+          </div>
+        </div>
+        <button class="btn-close" id="chatbot-close"><i data-lucide="x"></i></button>
+      </div>
+      <div class="chatbot-messages" id="chatbot-messages">
+        <div class="chat-bubble bot">
+          Hello! I'm your InvestIQ GPT assistant. How can I help you analyze the markets today?
+        </div>
+      </div>
+      <div class="chatbot-streaming-status hide" id="streaming-status">
+        <span class="streaming-text">InvestIQ AI is thinking...</span>
+      </div>
+      <div class="chatbot-input">
+        <input type="text" id="chat-input" placeholder="Ask anything...">
+        <button id="chat-send"><i data-lucide="arrow-up"></i></button>
+      </div>
+      <div class="api-key-config">
+        <label>ChatGPT API Key (OpenAI)</label>
+        <input type="password" id="openai-key" placeholder="sk-...">
+      </div>
+    </div>
+
+    <!-- Dropdowns -->
+    <div id="notification-dropdown" class="glass dropdown hide">
+      <div class="dropdown-header">
+        <h3>Notifications</h3>
+      </div>
+      <div class="dropdown-content">
+        <div class="notification-item">
+          <i data-lucide="alert-circle" class="text-green"></i>
+          <div>
+            <p><strong>NVDA Momentum</strong></p>
+            <p class="text-muted">NVIDIA crossed $720 resistance level.</p>
+          </div>
+        </div>
+        <div class="notification-item">
+          <i data-lucide="file-text" class="text-blue"></i>
+          <div>
+            <p><strong>New Report</strong></p>
+            <p class="text-muted">AAPL Q3 Earnings Analysis is now available.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="profile-menu" class="glass dropdown hide">
+      <div class="profile-header">
+        <img id="user-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" alt="Profile">
+        <div>
+          <h4 id="user-display-name">Felix Vance</h4>
+          <span class="badge">Premium User</span>
+        </div>
+      </div>
+      <ul class="profile-links">
+        <li id="menu-account"><i data-lucide="user"></i> Account Settings</li>
+        <li id="menu-subscription"><i data-lucide="credit-card"></i> Subscription</li>
+        <li id="menu-logout" class="text-red"><i data-lucide="log-out"></i> Log Out</li>
+        <li id="menu-delete" class="text-red border-top"><i data-lucide="user-minus"></i> Delete Account</li>
+      </ul>
+    </div>
+    <!-- Insight Modal (In-depth Knowledge) -->
+    <div id="insight-modal" class="modal-overlay hide">
+      <div class="modal-card glass">
+        <div class="modal-header">
+          <div id="modal-badge-container"></div>
+          <button class="btn-close" id="modal-close"><i data-lucide="x"></i></button>
+        </div>
+        <div class="modal-body">
+          <h2 id="modal-title" class="gradient-text">Loading Details...</h2>
+          <div class="modal-meta" id="modal-meta"></div>
+          <div class="modal-content-area" id="modal-content">
+            <!-- Dynamic content -->
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-primary" id="modal-action-btn">Analyze with AI Assistant</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="main.js"></script>
+</body>
+
+</html>
